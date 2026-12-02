@@ -1,0 +1,37 @@
+# 校园搭子组局平台 —— 最小后端配置
+# 端口都支持环境变量覆盖，一键启动脚本会自动注入实际端口
+server:
+  port: ${APP_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: dazi-platform
+
+  # Redis：只存验证码、令牌、缓存、队列、计数、榜单
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 16
+        max-idle: 8
+
+  # MongoDB：存档案、活动、报名、点赞明细
+  data:
+    mongodb:
+      host: ${MONGO_HOST:127.0.0.1}
+      port: ${MONGO_PORT:27017}
+      database: dazi_platform
+      auto-index-creation: false
+
+logging:
+  file:
+    name: logs/dazi-platform.log
+  level:
+    root: info
+    com.gsxy.dazi: info
